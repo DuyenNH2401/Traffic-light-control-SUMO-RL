@@ -1,0 +1,29 @@
+# requirements.txt - Traffic Light RL Project
+# @author: Duyen Nguyen
+
+# RL & Simulation
+sumo-rl>=1.4.5
+gymnasium>=0.29.0
+stable-baselines3>=2.2.0
+
+# Deep Learning
+torch>=2.0.0
+
+# Data Processing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Logging & Monitoring
+tensorboard>=2.14.0
+
+# Configuration
+pyyaml>=6.0
+
+# Development
+jupyter>=1.0.0
+ipython>=8.0.0

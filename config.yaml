@@ -1,0 +1,77 @@
+# config.yaml - Traffic Light RL Configuration
+# @author: Duyen Nguyen
+
+paths:
+  networks_dir: "data/networks"
+  routes_dir: "data/routes"
+  models_dir: "data/models"
+  results_dir: "data/results"
+  logs_dir: "data/results/training_logs"
+
+network:
+  net_file: "RL2.net.xml"
+  route_file: "RL2.rou.xml"
+
+simulation:
+  num_seconds: 3600
+  delta_time: 5
+  yellow_time: 3
+  min_green: 10
+  max_green: 50
+  use_gui: false
+  time_to_teleport: -1
+  sumo_seed: 42
+
+environment:
+  observation_type: "default"
+  add_system_info: true
+  add_per_agent_info: true
+  reward_function: "combined"
+  reward_coefficients:
+    queue: -0.5
+    waiting_time: -0.3
+    throughput: 0.2
+
+training:
+  algorithm: "PPO"
+  total_timesteps: 100000
+  n_eval_episodes: 5
+  eval_freq: 10000
+  save_freq: 10000
+  
+  ppo:
+    learning_rate: 0.0003
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.01
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    
+  dqn:
+    learning_rate: 0.001
+    buffer_size: 50000
+    learning_starts: 1000
+    target_update_interval: 1000
+    exploration_fraction: 0.1
+    exploration_final_eps: 0.05
+
+evaluation:
+  n_episodes: 10
+  deterministic: true
+  render: false
+  metrics:
+    - "total_reward"
+    - "avg_waiting_time"
+    - "avg_queue_length"
+    - "total_throughput"
+    - "avg_speed"
+
+visualization:
+  style: "darkgrid"
+  figsize: [14, 10]
+  dpi: 300
+  save_format: "png"
